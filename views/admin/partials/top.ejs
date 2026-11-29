@@ -21,6 +21,7 @@
       <a href="<%= href %>" class="nav-item <%= active ? 'active' : '' %>"><span><%= icon %></span><%= label %></a>
     <% }) %>
     <div class="spacer"></div>
+    <button type="button" id="notif-enable" class="notif-enable hidden">🔔 Aktivizo njoftimet</button>
     <a href="/" class="nav-item" target="_blank">🌐 Shiko faqen</a>
     <form method="post" action="/admin/logout"><button>Dil (<%= admin.username %>)</button></form>
   </aside>

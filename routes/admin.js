@@ -7,6 +7,7 @@ const multer = require('multer');
 const db = require('../db');
 const { requireAdmin } = require('../middleware/auth');
 const { STATUS, todayISO } = require('../lib/helpers');
+const notify = require('../lib/notify');
 
 const router = express.Router();
 const LOCAL_DAY = "(o.created_at AT TIME ZONE 'Europe/Tirane')::date";
@@ -45,6 +46,20 @@ router.post('/login', async (req, res) => {
 
 router.post('/logout', (req, res) => {
   req.session.destroy(() => res.redirect('/admin/login'));
+});
+
+// ---------- Live new-order alerts (polled by every admin page, see public/js/admin-alerts.js) ----------
+// Defined before requireAdmin so an expired session gets a 401 instead of a redirect to the login page.
+router.get('/api/orders/latest', async (req, res) => {
+  if (!req.session.adminId) return res.status(401).json({ error: 'not logged in' });
+  const since = Math.max(0, parseInt(req.query.since, 10) || 0);
+  const [latest, counts] = await Promise.all([
+    db.query(`SELECT id, order_code, customer_name, total, wanted_date, fulfillment FROM orders
+              WHERE id > $1 ORDER BY id DESC LIMIT 10`, [since]),
+    db.query(`SELECT COALESCE(MAX(id),0)::int AS max_id, COUNT(*) FILTER (WHERE status = 'new')::int AS new_count FROM orders`),
+  ]);
+  res.set('Cache-Control', 'no-store');
+  res.json({ maxId: counts.rows[0].max_id, newCount: counts.rows[0].new_count, orders: since ? latest.rows : [] });
 });
 
 router.use(requireAdmin);
@@ -185,19 +200,46 @@ router.get('/porosite/:id', async (req, res) => {
   const id = parseInt(req.params.id, 10);
   const { rows } = await db.query('SELECT * FROM orders WHERE id = $1', [id]);
   if (!rows.length) return res.status(404).render('404', { title: 'Porosia nuk u gjet' });
-  const [items, history] = await Promise.all([
+  const [items, history, notes] = await Promise.all([
     db.query('SELECT * FROM order_items WHERE order_id = $1 ORDER BY id', [id]),
     db.query(`SELECT COUNT(*)::int AS n, COALESCE(SUM(total),0) AS spent FROM orders
               WHERE phone = $1 AND status <> 'cancelled'`, [rows[0].phone]),
+    db.query(`SELECT * FROM notifications WHERE order_id = $1 AND audience = 'customer' ORDER BY id DESC`, [id]),
   ]);
-  res.render('admin/order', { title: rows[0].order_code, order: rows[0], items: items.rows, history: history.rows[0], STATUS });
+  // Has the customer been told about the current status? If not (WhatsApp waiting, or email not configured / failed),
+  // the page shows a big one-click WhatsApp button with the message already written.
+  const order = rows[0];
+  const current = notes.rows.find((n) => n.event === order.status);
+  const pending = current && current.status !== 'sent' ? current : null;
+  const waText = notify.customerMessage(order, order.status);
+  res.render('admin/order', { title: order.order_code, order, items: items.rows, history: history.rows[0],
+    notifications: notes.rows, pending, waLink: notify.whatsappLink(order, waText), channel: notify.channelFor(order), STATUS });
+});
+
+// The admin clicked the WhatsApp button: mark that message as sent
+router.post('/njoftimet/:id/derguar', async (req, res) => {
+  await db.query(`UPDATE notifications SET status = 'sent', error = NULL WHERE id = $1 AND status <> 'sent'`, [parseInt(req.params.id, 10)]);
+  res.json({ ok: true });
 });
 
 router.post('/porosite/:id/status', async (req, res) => {
   const status = req.body.status;
   if (!STATUS[status]) return res.redirect(`/admin/porosite/${req.params.id}`);
-  await db.query('UPDATE orders SET status = $1, updated_at = NOW() WHERE id = $2', [status, parseInt(req.params.id, 10)]);
-  flash(req, 'ok', `Statusi u ndryshua në “${STATUS[status].label}”`);
+  // only update (and notify) when the status really changes, so a double click doesn't send two messages
+  const { rows } = await db.query(
+    'UPDATE orders SET status = $1, updated_at = NOW() WHERE id = $2 AND status <> $1 RETURNING *',
+    [status, parseInt(req.params.id, 10)]
+  );
+  if (rows.length) {
+    const label = STATUS[status].label;
+    if (notify.channelFor(rows[0]) === 'email') {
+      notify.notifyCustomer(rows[0], status); // in the background, SMTP can be slow
+      flash(req, 'ok', `Statusi u ndryshua në “${label}”. Klientit po i dërgohet email.`);
+    } else {
+      await notify.notifyCustomerNow(rows[0], status); // only a DB row, so the button is ready when the page loads
+      flash(req, 'ok', `Statusi u ndryshua në “${label}”. Tani kliko “Dërgo në WhatsApp” më poshtë për ta njoftuar klientin.`);
+    }
+  }
   res.redirect(req.get('Referrer') || `/admin/porosite/${req.params.id}`);
 });
 

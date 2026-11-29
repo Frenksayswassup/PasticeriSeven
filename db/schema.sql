@@ -98,3 +98,26 @@ CREATE TABLE IF NOT EXISTS order_items (
   cake_config JSONB             -- full design of a custom cake (readable labels + ids)
 );
 CREATE INDEX IF NOT EXISTS idx_order_items_order ON order_items(order_id);
+
+-- How the customer wants to hear about status changes: 'whatsapp' (admin sends with one click) or 'email' (automatic)
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS notify_via VARCHAR(10) NOT NULL DEFAULT 'whatsapp';
+ALTER TABLE orders ALTER COLUMN notify_via SET DEFAULT 'whatsapp';
+UPDATE orders SET notify_via = 'whatsapp' WHERE notify_via = 'sms';  -- SMS was removed
+
+-- Every message sent (or attempted) to a customer or the shop, shown on the admin order page
+CREATE TABLE IF NOT EXISTS notifications (
+  id         SERIAL PRIMARY KEY,
+  order_id   INT REFERENCES orders(id) ON DELETE CASCADE,
+  audience   VARCHAR(10) NOT NULL CHECK (audience IN ('customer','admin')),
+  channel    VARCHAR(10) NOT NULL,          -- whatsapp | email | telegram
+  recipient  VARCHAR(160),
+  event      VARCHAR(20) NOT NULL,          -- new | confirmed | in_progress | ready | completed | cancelled
+  message    TEXT NOT NULL,
+  status     VARCHAR(10) NOT NULL,          -- sent | failed | skipped | manual (WhatsApp, waiting for the admin's click)
+  error      TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_notifications_order ON notifications(order_id);
+ALTER TABLE notifications DROP CONSTRAINT IF EXISTS notifications_status_check;
+ALTER TABLE notifications ADD CONSTRAINT notifications_status_check CHECK (status IN ('sent','failed','skipped','manual'));
+UPDATE notifications SET channel = 'whatsapp', status = 'manual', error = NULL WHERE channel = 'sms' AND status = 'skipped';

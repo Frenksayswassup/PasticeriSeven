@@ -15,6 +15,16 @@
       <button name="status" value="<%= k %>" class="<%= order.status === k ? 'current' : '' %>" style="background:<%= s.color %>"><%= s.label %></button>
     <% }) %>
   </form>
+  <% if (pending) { %>
+    <div class="wa-pending">
+      <div>
+        <b>📣 Klienti nuk është njoftuar ende për statusin “<%= STATUS[pending.event] ? STATUS[pending.event].label : pending.event %>”</b>
+        <span class="small"><%= pending.status === 'manual' ? 'Klienti zgjodhi WhatsApp.' : 'Email-i nuk u dërgua (' + (pending.error || 'gabim') + '), dërgoje me WhatsApp.' %></span>
+        <span class="small muted">“<%= pending.message %>”</span>
+      </div>
+      <a class="btn wa-btn" href="<%= waLink %>" target="_blank" rel="noopener" data-mark="<%= pending.id %>">💬 Dërgo në WhatsApp</a>
+    </div>
+  <% } %>
 </div>
 
 <div class="cards-2">
@@ -80,12 +90,38 @@
       <% if (order.address) { %><dt>Adresa</dt><dd><%= order.address %></dd><% } %>
       <dt>Data</dt><dd><%= h.fmtDate(order.wanted_date) %> <%= order.wanted_time || '' %></dd>
       <dt>Historia</dt><dd><%= history.n %> porosi · <%= h.lek(history.spent) %> gjithsej</dd>
+      <dt>Njoftimet</dt><dd><%= channel === 'email' ? '✉️ Me email (automatik)' : '💬 Me WhatsApp' %></dd>
     </dl>
     <% if (order.notes) { %><p class="note" style="margin-top:1rem">📝 <%= order.notes %></p><% } %>
+
+    <h3 style="margin-top:1.5rem">Mesazhet për klientin</h3>
+    <% if (!notifications.length) { %>
+      <p class="small muted">Asnjë mesazh ende.</p>
+    <% } else { %>
+      <ul class="notif-log">
+        <% notifications.forEach((n) => { const ico = { sent: '✅', failed: '❌', skipped: '⏸️', manual: '⏳' }[n.status] || '•'; %>
+          <li class="notif-<%= n.status %>" title="<%= n.message %>">
+            <span><%= ico %> <b><%= STATUS[n.event] ? STATUS[n.event].label : n.event %></b> · <%= n.channel === 'whatsapp' ? 'WhatsApp' : n.channel.toUpperCase() %> → <%= n.recipient || '—' %></span>
+            <span class="small muted"><%= h.fmtDateTime(n.created_at) %><%= n.status === 'manual' ? ' · pret të dërgohet' : '' %></span>
+            <% if (n.error) { %><span class="small notif-err"><%= n.status === 'skipped' ? 'Nuk u dërgua: ' : 'Gabim: ' %><%= n.error %></span><% } %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <% if (!pending) { %>
+      <a class="btn btn-ghost btn-sm" style="margin-top:.6rem" target="_blank" rel="noopener" href="<%= waLink %>">💬 Dërgo sërish statusin me WhatsApp</a>
+    <% } %>
   </div>
 </div>
 
 <script src="<%= asset('/js/cake-render.js') %>"></script>
+<script>
+  // WhatsApp button: opens the chat (new tab) and marks the message as sent
+  document.querySelectorAll('a[data-mark]').forEach((a) => a.addEventListener('click', () => {
+    fetch(`/admin/njoftimet/${a.dataset.mark}/derguar`, { method: 'POST', keepalive: true })
+      .then(() => setTimeout(() => location.reload(), 800)).catch(() => {});
+  }));
+</script>
 <script>
   // Redraw each custom cake from its saved design so the baker sees what the customer saw
   const ICONS = { 'Luleshtrydhe': 'strawberry', 'Spërkatje': 'sprinkles', 'Rrjedhje': 'drip', 'Makarona': 'macaron', 'Lule': 'flowers', 'Fletë ari': 'gold', 'Qirinj': 'candles', 'Topper': 'topper' };

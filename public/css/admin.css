@@ -68,3 +68,29 @@ table.data td.num, table.data th.num { text-align: right; white-space: nowrap; }
   .admin-main { padding: 0; }
   .box { border: 0; padding: 0; }
 }
+
+/* ---------- Live new-order alerts ---------- */
+.nav-badge { margin-left: auto; background: #d9480f; color: #fff; border-radius: 999px; min-width: 1.5em; padding: .05em .5em; font-size: .75rem; font-weight: 800; text-align: center; }
+.notif-enable { width: 100%; margin-bottom: .5rem; background: #d9480f; color: #fff; border: 0; padding: .6rem; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 600; }
+.notif-enable:hover { filter: brightness(1.1); }
+.toast-stack { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; display: flex; flex-direction: column; gap: .6rem; max-width: min(360px, calc(100vw - 2rem)); }
+.toast { position: relative; display: flex; flex-direction: column; gap: .15rem; background: var(--cocoa); color: #fff; text-decoration: none; padding: .85rem 2.4rem .85rem 1rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); border-left: 5px solid #d9480f; animation: toast-in .25s ease-out; }
+.toast:hover { filter: brightness(1.15); }
+.toast span { font-size: .85rem; opacity: .85; }
+.toast-x { position: absolute; top: .35rem; right: .5rem; background: none; border: 0; color: #fff; font-size: 1.3rem; cursor: pointer; opacity: .7; }
+@keyframes toast-in { from { transform: translateY(12px); opacity: 0; } }
+@media print { .toast-stack { display: none !important; } }
+
+/* Customer notification history on the order page */
+.notif-log { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .4rem; }
+.notif-log li { display: flex; flex-direction: column; padding: .5rem .7rem; border-radius: 8px; background: var(--cream); border-left: 4px solid #2b8a3e; }
+.notif-log li.notif-failed { border-left-color: #c92a2a; }
+.notif-log li.notif-skipped { border-left-color: #adb5bd; }
+.notif-err { color: #c92a2a; }
+.notif-log li.notif-manual { border-left-color: #25d366; }
+
+/* "Customer not told yet" box with the one-click WhatsApp button */
+.wa-pending { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: .9rem 1rem; border-radius: 12px; background: #e9fbe9; border: 2px solid #25d366; }
+.wa-pending > div { display: flex; flex-direction: column; gap: .2rem; flex: 1 1 300px; }
+.wa-btn { background: #25d366 !important; border-color: #25d366 !important; color: #fff !important; font-size: 1rem; white-space: nowrap; }
+.wa-btn:hover { filter: brightness(.95); }

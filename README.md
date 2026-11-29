@@ -33,6 +33,11 @@ The customer-facing pages and the admin panel are in **Albanian**. Code comments
 | **Galeria** (gallery) | Upload many photos at once, or paste Instagram post links to embed them |
 | **Klientët** (customers) | Every customer with number of orders, total spent and last order. Regulars get a ⭐ |
 
+### Notifications (`lib/notify.js`)
+- **Customer:** at checkout they choose **WhatsApp** or **Email**. They get a message when the order is placed and every time the admin changes its status, with a link to `/porosia/:code`, which shows a live status tracker. Email is sent automatically. For WhatsApp (or if an email fails), the admin order page shows a one-click button that opens WhatsApp with the message already written; it is sent from the shop's phone, free, with no API. The page lists every message sent.
+- **Shop:** every admin page plays a sound, shows a pop-up and a desktop notification (click **🔔 Aktivizo njoftimet** in the sidebar once), and shows a badge on *Porositë* for each new order. Optionally also via **Telegram** and/or **email**.
+- Configure in `.env`: `SMTP_*` for email, `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` and `ADMIN_NOTIFY_EMAIL` for the shop, `BASE_URL` for links. Unconfigured channels are logged as "skipped", and orders always go through.
+
 ### Security
 - The browser sends only product ids and quantities. **Every price is recalculated on the server** from the database, so prices can't be changed in DevTools.
 - Admin passwords are hashed with bcrypt. Sessions are stored in PostgreSQL with httpOnly cookies.
@@ -108,7 +113,6 @@ public/
 Note: on hosts with a temporary disk (such as Render's free tier), uploaded product photos are lost when the app redeploys. Use a persistent disk, or move uploads to Cloudinary/S3.
 
 ## Ideas for later
-- SMS or WhatsApp notification to the shop when a new order arrives
 - Let customers upload a reference photo with their cake design
 - Online card payment (e.g. POK or Stripe)
 - Several admin accounts with roles (owner / staff)

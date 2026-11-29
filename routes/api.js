@@ -7,6 +7,7 @@ const multer = require('multer');
 const { pool } = require('../db');
 const { quoteCart, deliveryFeeFor, PricingError } = require('../lib/pricing');
 const { todayISO } = require('../lib/helpers');
+const notify = require('../lib/notify');
 
 const router = express.Router();
 
@@ -86,6 +87,14 @@ router.post('/cart/quote', async (req, res) => {
   }
 });
 
+// Current status of one order, polled by the customer's order page (/porosia/:code)
+router.get('/orders/:code/status', async (req, res) => {
+  const { rows } = await pool.query('SELECT status, updated_at FROM orders WHERE order_code = $1', [String(req.params.code).slice(0, 20)]);
+  if (!rows.length) return res.status(404).json({ error: 'Porosia nuk u gjet' });
+  res.set('Cache-Control', 'no-store');
+  res.json({ status: rows[0].status, updatedAt: rows[0].updated_at });
+});
+
 function newOrderCode() {
   const date = todayISO().slice(2).replace(/-/g, '');
   const rand = crypto.randomBytes(3).toString('hex').toUpperCase();
@@ -102,10 +111,12 @@ function validateCustomer(body, hasCake) {
   const wantedDate = String(body.wantedDate || '');
   const wantedTime = String(body.wantedTime || '').slice(0, 10);
   const notes = String(body.notes || '').trim().slice(0, 500);
+  const notifyVia = body.notifyVia === 'email' ? 'email' : 'whatsapp'; // how the customer wants status updates
 
   if (name.length < 2 || name.length > 120) errors.push('Shkruani emrin tuaj');
   if (!/^\+?\d{8,15}$/.test(phone)) errors.push('Numri i telefonit nuk është i saktë');
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errors.push('Email-i nuk është i saktë');
+  if (notifyVia === 'email' && !email) errors.push('Shkruani email-in ku do të merrni njoftimet');
   if (fulfillment === 'delivery' && address.length < 5) errors.push('Shkruani adresën për dërgesë');
 
   const leadDays = Number(process.env.CAKE_LEAD_DAYS || 2);
@@ -120,7 +131,7 @@ function validateCustomer(body, hasCake) {
   return {
     errors,
     data: { name, phone, email: email || null, fulfillment, address: fulfillment === 'delivery' ? address : null,
-            wantedDate, wantedTime: wantedTime || null, notes: notes || null },
+            wantedDate, wantedTime: wantedTime || null, notes: notes || null, notifyVia },
   };
 }
 
@@ -151,10 +162,10 @@ router.post('/orders', rateLimit, async (req, res) => {
     );
     const order = await client.query(
       `INSERT INTO orders (order_code, customer_id, customer_name, phone, email, fulfillment, address,
-         wanted_date, wanted_time, notes, subtotal, delivery_fee, total)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id`,
+         wanted_date, wanted_time, notes, subtotal, delivery_fee, total, notify_via)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
       [code, cust.rows[0].id, data.name, data.phone, data.email, data.fulfillment, data.address,
-       data.wantedDate, data.wantedTime, data.notes, quote.subtotal, fee, total]
+       data.wantedDate, data.wantedTime, data.notes, quote.subtotal, fee, total, data.notifyVia]
     );
     for (const l of quote.lines) {
       await client.query(
@@ -166,6 +177,9 @@ router.post('/orders', rateLimit, async (req, res) => {
     }
     await client.query('COMMIT');
     res.status(201).json({ ok: true, code, total });
+    // the order is saved: confirm it to the customer and alert the shop (in the background)
+    notify.notifyCustomer(order.rows[0], 'new');
+    notify.notifyAdminNewOrder(order.rows[0], quote.lines.map((l) => ({ quantity: l.qty, name: l.name })));
   } catch (err) {
     await client.query('ROLLBACK');
     throw err;

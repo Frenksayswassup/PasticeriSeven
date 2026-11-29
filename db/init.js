@@ -8,7 +8,7 @@ const { pool } = require('./index');
     if (process.argv.includes('--reset')) {
       console.log('⚠️  Dropping existing tables...');
       await pool.query(`
-        DROP TABLE IF EXISTS order_items, orders, customers, cake_options,
+        DROP TABLE IF EXISTS notifications, order_items, orders, customers, cake_options,
                              products, categories, admins, session CASCADE;`);
     }
     const sql = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');

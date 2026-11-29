@@ -3,8 +3,19 @@
   <div class="success-hero">
     <div class="check">✓</div>
     <h1>Faleminderit, <%= order.customer_name.split(' ')[0] %>!</h1>
-    <p class="muted">Porosia juaj u pranua. Do t'ju telefonojmë së shpejti për konfirmim.</p>
+    <p class="muted">Porosia juaj u pranua. Do t'ju njoftojmë me <%= order.notify_via === 'email' && order.email ? 'email në ' + order.email : 'WhatsApp në ' + order.phone %> sa herë që ndryshon statusi.</p>
     <p>Kodi i porosisë: <span class="code-pill"><%= order.order_code %></span></p>
+  </div>
+
+  <% const steps = ['new', 'confirmed', 'in_progress', 'ready', 'completed'];
+     const labels = { new: 'Pranuar', confirmed: 'Konfirmuar', in_progress: 'Në përgatitje', ready: order.fulfillment === 'delivery' ? 'Gati për dërgesë' : 'Gati për t\'u marrë', completed: 'Përfunduar' }; %>
+  <div class="panel order-track" id="order-track" data-code="<%= order.order_code %>" data-status="<%= order.status %>" style="margin-bottom:1rem">
+    <h3 style="margin-top:0">Statusi i porosisë</h3>
+    <p class="alert alert-error <%= order.status === 'cancelled' ? '' : 'hidden' %>" id="track-cancelled">Kjo porosi u anulua.<%= shop.phone ? ' Për pyetje na telefononi në ' + shop.phone + '.' : '' %></p>
+    <ol class="track-steps <%= order.status === 'cancelled' ? 'hidden' : '' %>">
+      <% steps.forEach((s) => { %><li data-step="<%= s %>"><span class="dot"></span><%= labels[s] %></li><% }) %>
+    </ol>
+    <p class="small muted" style="margin:.8rem 0 0">Kjo faqe përditësohet vetë. Mund ta ruani lidhjen për ta ndjekur porosinë.</p>
   </div>
 
   <div class="panel">
@@ -38,4 +49,33 @@
   </div>
   <p class="center" style="margin-top:2rem"><a href="/menu" class="btn btn-ghost">Vazhdo të shfletosh</a></p>
 </section>
+<script>
+  // Live status tracker: mark the steps done so far and check for changes every 20 seconds
+  (function () {
+    const box = document.getElementById('order-track');
+    const order = ['new', 'confirmed', 'in_progress', 'ready', 'completed'];
+    function paint(status) {
+      box.dataset.status = status;
+      const cancelled = status === 'cancelled';
+      document.getElementById('track-cancelled').classList.toggle('hidden', !cancelled);
+      box.querySelector('.track-steps').classList.toggle('hidden', cancelled);
+      const at = order.indexOf(status);
+      box.querySelectorAll('[data-step]').forEach((li) => {
+        const i = order.indexOf(li.dataset.step);
+        li.classList.toggle('done', i < at);
+        li.classList.toggle('current', i === at);
+      });
+    }
+    paint(box.dataset.status);
+    const timer = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/orders/${encodeURIComponent(box.dataset.code)}/status`);
+        if (!res.ok) return;
+        const { status } = await res.json();
+        if (status !== box.dataset.status) paint(status);
+        if (status === 'completed' || status === 'cancelled') clearInterval(timer);
+      } catch { /* try again later */ }
+    }, 20000);
+  })();
+</script>
 <%- include('partials/footer') %>

@@ -67,6 +67,9 @@
     document.getElementById('fee').textContent = delivery ? (fee ? lek(fee) : 'Falas') : '—';
     document.getElementById('grand').textContent = lek(currentQuote.subtotal + fee);
     show('address-field', delivery);
+    const byEmail = form.elements.notifyVia.value === 'email';
+    document.getElementById('email-label').textContent = byEmail ? 'Email *' : 'Email (opsional)';
+    form.elements.email.required = byEmail;
   }
 
   async function initCheckout() {
@@ -89,6 +92,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('seven_customer') || '{}');
       ['name', 'phone', 'email', 'address'].forEach((k) => { if (saved[k]) form.elements[k].value = saved[k]; });
+      if (saved.notifyVia === 'email') form.elements.notifyVia.value = 'email';
     } catch { /* ignore */ }
     updateTotals();
   }
@@ -106,6 +110,7 @@
       show('form-error', false);
       if (!form.elements.name.value.trim() || !form.elements.phone.value.trim()) return showError('Ju lutem plotësoni emrin dhe telefonin.');
       if (form.elements.fulfillment.value === 'delivery' && form.elements.address.value.trim().length < 5) return showError('Ju lutem shkruani adresën e dërgesës.');
+      if (form.elements.notifyVia.value === 'email' && !form.elements.email.value.trim()) return showError('Shkruani email-in ku do të merrni njoftimet, ose zgjidhni WhatsApp.');
 
       const btn = document.getElementById('submit-btn');
       btn.disabled = true; btn.textContent = 'Duke dërguar…';
@@ -113,6 +118,7 @@
         name: form.elements.name.value, phone: form.elements.phone.value, email: form.elements.email.value,
         fulfillment: form.elements.fulfillment.value, address: form.elements.address.value,
         wantedDate: form.elements.wantedDate.value, wantedTime: form.elements.wantedTime.value, notes: form.elements.notes.value,
+        notifyVia: form.elements.notifyVia.value,
       };
       try {
         const res = await fetch('/api/orders', {
@@ -121,7 +127,7 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Porosia nuk u dërgua');
-        localStorage.setItem('seven_customer', JSON.stringify({ name: customer.name, phone: customer.phone, email: customer.email, address: customer.address }));
+        localStorage.setItem('seven_customer', JSON.stringify({ name: customer.name, phone: customer.phone, email: customer.email, address: customer.address, notifyVia: customer.notifyVia }));
         Cart.clear();
         window.location.href = `/porosia/${encodeURIComponent(data.code)}`;
       } catch (err) {

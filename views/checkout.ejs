@@ -20,7 +20,14 @@
           <div class="field"><label for="name">Emri dhe mbiemri *</label><input id="name" name="name" type="text" required autocomplete="name"></div>
           <div class="field"><label for="phone">Telefoni *</label><input id="phone" name="phone" type="tel" required placeholder="069 123 4567" autocomplete="tel"></div>
         </div>
-        <div class="field"><label for="email">Email (opsional)</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="email" id="email-label">Email (opsional)</label><input id="email" name="email" type="email" autocomplete="email"></div>
+
+        <h3 style="margin-top:1.5rem">Si t'ju njoftojmë për porosinë?</h3>
+        <p class="small muted" style="margin-top:-.4rem">Do t'ju dërgojmë mesazh kur porosia të konfirmohet, të jetë gati, etj.</p>
+        <div class="toggle-group" style="margin-bottom:1rem">
+          <label class="choice"><input type="radio" name="notifyVia" value="whatsapp" checked><span><b>💬 WhatsApp</b><em>Në numrin e telefonit</em></span></label>
+          <label class="choice"><input type="radio" name="notifyVia" value="email"><span><b>✉️ Email</b><em>Në adresën e email-it</em></span></label>
+        </div>
 
         <h3 style="margin-top:1.5rem">Si do ta merrni?</h3>
         <div class="toggle-group" style="margin-bottom:1rem">
