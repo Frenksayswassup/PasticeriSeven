@@ -1,5 +1,4 @@
 /* Extra styles for the marketing-only copy (style.css is the same file as the full site) */
-.nav-wa { color: var(--red) !important; }
 
 /* Photo credits */
 .credits { list-style: none; padding: 0; display: grid; gap: .8rem; }

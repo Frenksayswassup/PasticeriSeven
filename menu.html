@@ -38,7 +38,11 @@
     <div class="nav-links nav-right">
       <a href="galeria.html">Galeria</a>
       <a href="#kontakt">Kontakt</a>
-      <a href="#" data-wa="Përshëndetje! Dua të bëj një porosi." class="nav-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="shporta.html" class="cart-link" aria-label="Shporta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg>
+        <span class="cart-label">Shporta</span>
+        <span class="cart-count" data-cart-count></span>
+      </a>
     </div>
   </nav>
 </header>
@@ -48,7 +52,7 @@
   <div class="container">
     <span class="eyebrow">Menuja</span>
     <h1>Çfarë të ëmbëlsojmë sot?</h1>
-    <p class="muted">Shtyp "Porosit" te çdo ëmbëlsirë dhe na shkruaj sasinë në WhatsApp. Për torta me porosi, <a href="torta.html">shiko këtu</a>.</p>
+    <p class="muted">Zgjidhni sasinë dhe shtojini në shportë. Për torta me porosi, <a href="torta.html#dizajno">krijoni tortën tuaj këtu</a>.</p>
     <nav class="cat-tabs" aria-label="Kategoritë">
       <a href="#tradicionale">🍯 Ëmbëlsira tradicionale</a><a href="#pasta">🍰 Pasta &amp; copë torte</a><a href="#biskota">🍪 Biskota &amp; kurabie</a><a href="#festa">🎉 Për festa</a>
       <a href="torta.html" style="background:var(--berry);color:#fff;border-color:var(--berry)">🎂 Tortë me porosi</a>
@@ -56,184 +60,317 @@
     
     <div id="tradicionale" style="scroll-margin-top:140px;margin-bottom:2.5rem">
       <h2>🍯 Ëmbëlsira tradicionale</h2>
-      <div class="grid"><article class="card">
+      <div class="grid"><article class="card" data-product='{&quot;id&quot;:1,&quot;name&quot;:&quot;Bakllava me arra&quot;,&quot;price&quot;:150,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/bakllava-me-arra.jpg&quot;}'>
   <div class="card-img"><img src="img/products/bakllava-me-arra.jpg" alt="Bakllava me arra" loading="lazy"></div>
   <div class="card-body">
     <h3>Bakllava me arra</h3>
     <p>Petë e hollë, arra dhe shurup i lehtë – si në shtëpi.</p>
     <div class="price">150 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Bakllava me arra. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:2,&quot;name&quot;:&quot;Kadaif&quot;,&quot;price&quot;:150,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/kadaif.jpg&quot;}'>
   <div class="card-img"><img src="img/products/kadaif.jpg" alt="Kadaif" loading="lazy"></div>
   <div class="card-body">
     <h3>Kadaif</h3>
     <p>Kadaif krokant me arra dhe shurup.</p>
     <div class="price">150 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Kadaif. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:5,&quot;name&quot;:&quot;Revani&quot;,&quot;price&quot;:120,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/revani.jpg&quot;}'>
   <div class="card-img"><img src="img/products/revani.jpg" alt="Revani" loading="lazy"></div>
   <div class="card-body">
     <h3>Revani</h3>
     <p>Revani klasik me shurup portokalli.</p>
     <div class="price">120 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Revani. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:4,&quot;name&quot;:&quot;Sheqerpare&quot;,&quot;price&quot;:100,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/sheqerpare.jpg&quot;}'>
   <div class="card-img"><img src="img/products/sheqerpare.jpg" alt="Sheqerpare" loading="lazy"></div>
   <div class="card-body">
     <h3>Sheqerpare</h3>
     <p>E butë, me shurup limoni dhe një arrë sipër.</p>
     <div class="price">100 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Sheqerpare. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:3,&quot;name&quot;:&quot;Trilece&quot;,&quot;price&quot;:200,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/trilece.jpg&quot;}'>
   <div class="card-img"><img src="img/products/trilece.jpg" alt="Trilece" loading="lazy"></div>
   <div class="card-body">
     <h3>Trilece</h3>
     <p>Pandispanjë e njomur me tre lloje qumështi dhe karamel.</p>
     <div class="price">200 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Trilece. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:6,&quot;name&quot;:&quot;Tullumba&quot;,&quot;price&quot;:80,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/tullumba.jpg&quot;}'>
   <div class="card-img"><img src="img/products/tullumba.jpg" alt="Tullumba" loading="lazy"></div>
   <div class="card-body">
     <h3>Tullumba</h3>
     <p>Të freskëta çdo mëngjes.</p>
     <div class="price">80 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Tullumba. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article></div>
     </div>
     <div id="pasta" style="scroll-margin-top:140px;margin-bottom:2.5rem">
       <h2>🍰 Pasta &amp; copë torte</h2>
-      <div class="grid"><article class="card">
+      <div class="grid"><article class="card" data-product='{&quot;id&quot;:8,&quot;name&quot;:&quot;Cheesecake me fruta pylli&quot;,&quot;price&quot;:300,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/cheesecake-me-fruta-pylli.jpg&quot;}'>
   <div class="card-img"><img src="img/products/cheesecake-me-fruta-pylli.jpg" alt="Cheesecake me fruta pylli" loading="lazy"></div>
   <div class="card-body">
     <h3>Cheesecake me fruta pylli</h3>
     <p>Bazë biskote, krem djathi dhe salcë frutash.</p>
     <div class="price">300 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Cheesecake me fruta pylli. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:9,&quot;name&quot;:&quot;Ekler&quot;,&quot;price&quot;:120,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/ekler.jpg&quot;}'>
   <div class="card-img"><img src="img/products/ekler.jpg" alt="Ekler" loading="lazy"></div>
   <div class="card-body">
     <h3>Ekler</h3>
     <p>Me krem vanilje ose çokollate.</p>
     <div class="price">120 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Ekler. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:10,&quot;name&quot;:&quot;Profiterol&quot;,&quot;price&quot;:250,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/profiterol.jpg&quot;}'>
   <div class="card-img"><img src="img/products/profiterol.jpg" alt="Profiterol" loading="lazy"></div>
   <div class="card-body">
     <h3>Profiterol</h3>
     <p>Topa brumi me krem dhe salcë çokollate.</p>
     <div class="price">250 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Profiterol. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:12,&quot;name&quot;:&quot;Supë angleze&quot;,&quot;price&quot;:200,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/supe-angleze.jpg&quot;}'>
   <div class="card-img"><img src="img/products/supe-angleze.jpg" alt="Supë angleze" loading="lazy"></div>
   <div class="card-body">
     <h3>Supë angleze</h3>
     <p>Krem vanilje, çokollatë dhe pandispanjë.</p>
     <div class="price">200 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Supë angleze. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:7,&quot;name&quot;:&quot;Tiramisu&quot;,&quot;price&quot;:250,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/tiramisu.jpg&quot;}'>
   <div class="card-img"><img src="img/products/tiramisu.jpg" alt="Tiramisu" loading="lazy"></div>
   <div class="card-body">
     <h3>Tiramisu</h3>
     <p>Mascarpone, kafe espresso dhe kakao.</p>
     <div class="price">250 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Tiramisu. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:11,&quot;name&quot;:&quot;Torte napolitane&quot;,&quot;price&quot;:200,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/torte-napolitane.jpg&quot;}'>
   <div class="card-img"><img src="img/products/torte-napolitane.jpg" alt="Torte napolitane" loading="lazy"></div>
   <div class="card-body">
     <h3>Torte napolitane</h3>
     <p>Shtresa petësh krokante me krem vanilje.</p>
     <div class="price">200 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Torte napolitane. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article></div>
     </div>
     <div id="biskota" style="scroll-margin-top:140px;margin-bottom:2.5rem">
       <h2>🍪 Biskota &amp; kurabie</h2>
-      <div class="grid"><article class="card">
+      <div class="grid"><article class="card" data-product='{&quot;id&quot;:13,&quot;name&quot;:&quot;Ballokume&quot;,&quot;price&quot;:1200,&quot;unit&quot;:&quot;kg&quot;,&quot;image&quot;:&quot;img/products/ballokume.jpg&quot;}'>
   <div class="card-img"><img src="img/products/ballokume.jpg" alt="Ballokume" loading="lazy"></div>
   <div class="card-body">
     <h3>Ballokume</h3>
     <p>Ballokume tradicionale Elbasani.</p>
     <div class="price">1.200 L <small>/ kg</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Ballokume. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:16,&quot;name&quot;:&quot;Biskota me çokollatë&quot;,&quot;price&quot;:1000,&quot;unit&quot;:&quot;kg&quot;,&quot;image&quot;:&quot;img/products/biskota-me-cokollate.jpg&quot;}'>
   <div class="card-img"><img src="img/products/biskota-me-cokollate.jpg" alt="Biskota me çokollatë" loading="lazy"></div>
   <div class="card-body">
     <h3>Biskota me çokollatë</h3>
     <p>Me copëza çokollate të zezë.</p>
     <div class="price">1.000 L <small>/ kg</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Biskota me çokollatë. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:14,&quot;name&quot;:&quot;Kurabie&quot;,&quot;price&quot;:1100,&quot;unit&quot;:&quot;kg&quot;,&quot;image&quot;:&quot;img/products/kurabie.jpg&quot;}'>
   <div class="card-img"><img src="img/products/kurabie.jpg" alt="Kurabie" loading="lazy"></div>
   <div class="card-body">
     <h3>Kurabie</h3>
     <p>Kurabie me gjalpë që shkrihen në gojë.</p>
     <div class="price">1.100 L <small>/ kg</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Kurabie. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:15,&quot;name&quot;:&quot;Makarona franceze&quot;,&quot;price&quot;:100,&quot;unit&quot;:&quot;copë&quot;,&quot;image&quot;:&quot;img/products/makarona-franceze.jpg&quot;}'>
   <div class="card-img"><img src="img/products/makarona-franceze.jpg" alt="Makarona franceze" loading="lazy"></div>
   <div class="card-body">
     <h3>Makarona franceze</h3>
     <p>Ngjyra dhe shije të ndryshme.</p>
     <div class="price">100 L <small>/ copë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Makarona franceze. Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article></div>
     </div>
     <div id="festa" style="scroll-margin-top:140px;margin-bottom:2.5rem">
       <h2>🎉 Për festa</h2>
-      <div class="grid"><article class="card">
+      <div class="grid"><article class="card" data-product='{&quot;id&quot;:19,&quot;name&quot;:&quot;Kuti makarona (12 copë)&quot;,&quot;price&quot;:1100,&quot;unit&quot;:&quot;kuti&quot;,&quot;image&quot;:&quot;img/products/kuti-makarona-12-cope.jpg&quot;}'>
   <div class="card-img"><img src="img/products/kuti-makarona-12-cope.jpg" alt="Kuti makarona (12 copë)" loading="lazy"></div>
   <div class="card-body">
     <h3>Kuti makarona (12 copë)</h3>
     <p>Dhuratë e bukur për çdo rast.</p>
     <div class="price">1.100 L <small>/ kuti</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Kuti makarona (12 copë). Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:17,&quot;name&quot;:&quot;Kuti mini pasta (24 copë)&quot;,&quot;price&quot;:2400,&quot;unit&quot;:&quot;kuti&quot;,&quot;image&quot;:&quot;img/products/kuti-mini-pasta-24-cope.jpg&quot;}'>
   <div class="card-img"><img src="img/products/kuti-mini-pasta-24-cope.jpg" alt="Kuti mini pasta (24 copë)" loading="lazy"></div>
   <div class="card-body">
     <h3>Kuti mini pasta (24 copë)</h3>
     <p>Përzgjedhje e pastave tona në madhësi mini.</p>
     <div class="price">2.400 L <small>/ kuti</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Kuti mini pasta (24 copë). Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article>
-<article class="card">
+<article class="card" data-product='{&quot;id&quot;:18,&quot;name&quot;:&quot;Tavë bakllava (40 copë)&quot;,&quot;price&quot;:5500,&quot;unit&quot;:&quot;tavë&quot;,&quot;image&quot;:&quot;img/products/tave-bakllava-40-cope.jpg&quot;}'>
   <div class="card-img"><img src="img/products/tave-bakllava-40-cope.jpg" alt="Tavë bakllava (40 copë)" loading="lazy"></div>
   <div class="card-body">
     <h3>Tavë bakllava (40 copë)</h3>
     <p>Për dasma, fejesa dhe festa familjare.</p>
     <div class="price">5.500 L <small>/ tavë</small></div>
-    <div class="card-foot"><a href="#" class="btn btn-sm btn-berry" data-wa="Përshëndetje! Dua të porosis: Tavë bakllava (40 copë). Sasia: " target="_blank" rel="noopener">Porosit</a></div>
+    <div class="card-foot">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="Më pak">−</button>
+        <input type="number" value="1" min="1" max="50" aria-label="Sasia">
+        <button type="button" data-step="1" aria-label="Më shumë">+</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-berry" data-add-product>Shto</button>
+    </div>
   </div>
 </article></div>
     </div>
@@ -260,6 +397,7 @@
         <h4>Ëmbëlsirat</h4>
         <a href="menu.html">Menuja</a>
         <a href="torta.html#dizajno">Krijo tortën tënde (3D)</a>
+        <a href="shporta.html">Shporta</a>
       </div>
       <div>
         <h4>Shiko</h4>

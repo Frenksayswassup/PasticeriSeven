@@ -475,7 +475,8 @@
       toast('✏️ Shkruani numrin ose shkronjën e tortës (p.sh. 18)');
       return;
     }
-    window.orderCake(s); // site.js: opens WhatsApp with the whole design written out
+    Cart.addCake(s); // common.js: keeps the design + its price in this browser
+    toast('🎂 Torta u shtua në shportë! <a href="shporta.html">Dërgo porosinë →</a>');
   });
 
   render();
