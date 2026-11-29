@@ -1,37 +1,6 @@
 /* Extra styles for the marketing-only copy (style.css is the same file as the full site) */
 .nav-wa { color: var(--red) !important; }
 
-/* Custom cake styles */
-.styles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
-.style-card { margin: 0; background: var(--paper); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 24px -20px rgba(80,30,10,.6); }
-.style-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.style-card figcaption { padding: 1rem 1.1rem 1.2rem; }
-.style-card h3 { margin: 0 0 .25rem; font-size: .95rem; }
-.style-card p { margin: 0; color: var(--muted); font-size: .92rem; }
-
-/* Planner */
-.planner { max-width: 860px; margin: 0 auto; display: grid; gap: 1.1rem; }
-.plan-group { border: 2px solid var(--line); border-radius: var(--radius); background: var(--cream); padding: 1rem 1.2rem 1.2rem; margin: 0; min-width: 0; }
-.plan-group legend { font: 800 .85rem var(--font-wide); font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; color: var(--red); padding: 0 .4rem; }
-.plan-group legend small { font: 600 .75rem var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
-.plan-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.plan-chip { cursor: pointer; }
-.plan-chip input { position: absolute; opacity: 0; pointer-events: none; }
-.plan-chip span { display: inline-block; border: 2px solid var(--line); background: var(--paper); border-radius: 999px; padding: .4em .95em; font-size: .92rem; color: var(--ink-2); transition: border-color .15s, background .15s; }
-.plan-chip span b { font-weight: 700; color: var(--muted); font-size: .82rem; }
-.plan-chip:hover span { border-color: var(--red-soft); }
-.plan-chip input:checked + span { border-color: var(--red); background: var(--red); color: var(--paper); }
-.plan-chip input:checked + span b { color: var(--paper); }
-.plan-chip input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
-.plan-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-.plan-fields label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; color: var(--ink-2); }
-.plan-fields .wide { grid-column: 1 / -1; }
-.plan-fields input, .plan-fields textarea { font: inherit; padding: .6em .8em; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); width: 100%; }
-.plan-fields input:focus, .plan-fields textarea:focus { outline: none; border-color: var(--red); }
-.plan-total { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--paper); border: 2px solid var(--red); border-radius: var(--radius); padding: 1rem 1.2rem; position: sticky; bottom: 12px; box-shadow: var(--shadow); }
-.plan-total strong { display: block; font: 2rem/1.1 var(--font-wide); font-weight: 800; color: var(--red); }
-@media (max-width: 600px) { .plan-fields { grid-template-columns: 1fr; } .plan-total .btn { width: 100%; } }
-
 /* Photo credits */
 .credits { list-style: none; padding: 0; display: grid; gap: .8rem; }
 .credits li { display: flex; gap: 1rem; align-items: center; background: var(--paper); border-radius: 12px; padding: .7rem; font-size: .92rem; }

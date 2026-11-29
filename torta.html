@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Torta me porosi · Pasticeri Seven</title>
-  <meta name="description" content="Torta me porosi në Sukth: zgjidh madhësinë, shijen, mbushjen, veshjen dhe temën. Planifiko tortën dhe na e dërgo në WhatsApp.">
-  <meta property="og:title" content="Torta me porosi · Pasticeri Seven">
-  <meta property="og:description" content="Torta me porosi në Sukth: zgjidh madhësinë, shijen, mbushjen, veshjen dhe temën. Planifiko tortën dhe na e dërgo në WhatsApp.">
+  <title>Krijo tortën tënde · Pasticeri Seven</title>
+  <meta name="description" content="Dizajno tortën tënde në 3D: madhësia, forma, shija, mbushja, ngjyrat, dekorimet dhe mbishkrimi. Pastaj na e dërgo në WhatsApp.">
+  <meta property="og:title" content="Krijo tortën tënde · Pasticeri Seven">
+  <meta property="og:description" content="Dizajno tortën tënde në 3D: madhësia, forma, shija, mbushja, ngjyrat, dekorimet dhe mbishkrimi. Pastaj na e dërgo në WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="img/gallery/seven-02.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,9 @@
   <link rel="stylesheet" href="css/marketing.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23c4320a'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='%23fffaf1' font-family='Georgia' font-style='italic' font-weight='700'>7</text></svg>">
   <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
   <script src="js/site.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Bangers&family=Baloo+2:wght@800&family=Cinzel:wght@700&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="topbar">
@@ -31,7 +33,7 @@
     <div class="nav-links nav-left">
       <a href="index.html">Kryefaqja</a>
       <a href="menu.html">Menuja</a>
-      <a href="torta.html" class="active">Torta me porosi</a>
+      <a href="torta.html" class="active">Krijo tortën</a>
     </div>
     <a href="index.html" class="logo" aria-label="Pasticeri Seven – kryefaqja"><img src="img/logo.png" width="110" height="83" alt="Seven – Dessert &amp; Bakery"></a>
     <div class="nav-links nav-right">
@@ -43,129 +45,876 @@
 </header>
 <main>
 
-<section>
-  <div class="container">
-    <span class="eyebrow">Torta me porosi</span>
-    <h1>Torta e ëndrrave, sipas teje</h1>
-    <p class="muted" style="max-width:62ch">Çdo tortë e bëjmë me dorë për festën tënde. Porositeni të paktën 2 ditë përpara. Zgjidh më poshtë si e do dhe na e dërgo në WhatsApp me një klik.</p>
-    <div class="styles-grid">
-      <figure class="style-card"><img src="img/gallery/seven-09.jpg" alt="Zemër vintage" loading="lazy"><figcaption><h3>Zemër vintage</h3><p>Forma zemër me dekor Lambeth me krem</p></figcaption></figure>
-      <figure class="style-card"><img src="img/gallery/seven-19.jpg" alt="Për fëmijë" loading="lazy"><figcaption><h3>Për fëmijë</h3><p>Superhero, dinozaurë, princesha, futboll</p></figcaption></figure>
-      <figure class="style-card"><img src="img/gallery/seven-08.jpg" alt="Fejesa &amp; dasma" loading="lazy"><figcaption><h3>Fejesa &amp; dasma</h3><p>Elegante, me lule dhe mbishkrim</p></figcaption></figure>
-      <figure class="style-card"><img src="img/gallery/seven-05.jpg" alt="Ditëlindje" loading="lazy"><figcaption><h3>Ditëlindje</h3><p>Fjongo, ngjyra dhe numri i moshës</p></figcaption></figure>
+
+<section class="studio" id="studio">
+  <!-- 3D stage -->
+  <div class="studio-stage">
+    <div class="stage3d" id="preview3d" data-src="js/cake-3d.js">
+      <div class="loading3d">Duke ngarkuar tortën 3D…</div>
+    </div>
+
+    <div class="stage-top">
+      <span class="price-pill" aria-live="polite">Totali: <b id="total">0 L</b></span>
+      <div class="tools3d">
+        <button type="button" id="cut3d" class="cut-btn" title="Prij një copë për të parë shtresat" aria-pressed="false">🔪 <span>Prij një copë</span></button>
+        <button type="button" id="reset3d" title="Kthe pamjen" aria-label="Kthe pamjen">⟲</button>
+        <button type="button" id="fs3d" title="Ekran i plotë" aria-label="Ekran i plotë">⛶</button>
+      </div>
+    </div>
+    <p class="hint3d">👆 Tërhiqe për ta rrotulluar · zmadho me rrotëz ose dy gishta</p>
+
+    <!-- Intro: the page zooms into the cake when the customer starts -->
+    <div class="studio-intro" id="intro">
+      <div class="intro-card">
+        <span class="eyebrow">Tortë me porosi në 3D</span>
+        <h1>Krijo tortën tënde</h1>
+        <p>Zgjidh formën, shijen, ngjyrat, dekorimet dhe mbishkrimin, dhe shiko tortën tënde të marrë jetë në 3D. Tortat e personalizuara porositen të paktën <strong>2 ditë</strong> përpara.</p>
+        <button type="button" class="btn btn-arrow" id="start">Fillo dizajnin</button>
+        
+        
+          <p class="small" style="margin:1.4rem 0 .5rem;font-weight:700">✨ Frymëzim nga tortat tona të vërteta</p>
+          <div class="inspo">
+            <a href="galeria.html" title="Tortë me dinozaurë për ditëlindjen e 3-të"><img src="img/gallery/seven-19.jpg" alt="Tortë me dinozaurë për ditëlindjen e 3-të" loading="lazy"></a><a href="galeria.html" title="Tortë merimange e kuqe dhe blu"><img src="img/gallery/seven-04.jpg" alt="Tortë merimange e kuqe dhe blu" loading="lazy"></a><a href="galeria.html" title="Tortë futbolli për ditëlindjen e 8-të"><img src="img/gallery/seven-13.jpg" alt="Tortë futbolli për ditëlindjen e 8-të" loading="lazy"></a><a href="galeria.html" title="Tortë superhero me rrjeta merimange"><img src="img/gallery/seven-07.jpg" alt="Tortë superhero me rrjeta merimange" loading="lazy"></a><a href="galeria.html" title="Tortë me lojëra video për ditëlindjen e 6-të"><img src="img/gallery/seven-03.jpg" alt="Tortë me lojëra video për ditëlindjen e 6-të" loading="lazy"></a><a href="galeria.html" title="Tortë ylber me arush për ditëlindjen e parë"><img src="img/gallery/seven-02.jpg" alt="Tortë ylber me arush për ditëlindjen e parë" loading="lazy"></a>
+          </div>
+        
+      </div>
     </div>
   </div>
-</section>
 
-<div class="stripe"></div>
-
-<section class="section-alt" id="planifiko">
-  <div class="container">
-    <div class="title"><span class="eyebrow">Planifiko</span><br><h2>Si e do tortën?</h2><p>Zgjidh opsionet. Çmimi është orientues, çmimin përfundimtar e konfirmojmë ne.</p></div>
-    <form class="planner" data-planner>
+  <!-- Design panel -->
+  <form id="builder" class="studio-panel" autocomplete="off">
+    <nav class="studio-tabs" role="tablist" aria-label="Hapat e dizajnit">
       
-      <fieldset class="plan-group" data-group="size" data-label="Madhësia">
-        <legend>Madhësia</legend>
-        <div class="plan-chips">
-          <label class="plan-chip"><input type="radio" name="size" value="6–8 persona" data-price="2500" checked><span>6–8 persona <b>2.500 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="size" value="10–12 persona" data-price="3500"><span>10–12 persona <b>3.500 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="size" value="15–20 persona" data-price="5000"><span>15–20 persona <b>5.000 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="size" value="25–30 persona" data-price="7000"><span>25–30 persona <b>7.000 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="size" value="Bento (1–2 persona, në kuti)" data-price="1200"><span>Bento (1–2 persona, në kuti) <b>1.200 L</b></span></label>
+        <button type="button" role="tab" class="studio-tab active" data-tab="size" data-view="overview" aria-selected="true">
+          <span aria-hidden="true">📏</span>Madhësia
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="tiers" data-view="overview" aria-selected="false">
+          <span aria-hidden="true">🎂</span>Katet
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="shape" data-view="overview" aria-selected="false">
+          <span aria-hidden="true">🔷</span>Forma
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="sponge" data-view="cut" aria-selected="false">
+          <span aria-hidden="true">🍰</span>Biskota
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="filling" data-view="cut" aria-selected="false">
+          <span aria-hidden="true">🍓</span>Mbushja
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="frosting" data-view="side" aria-selected="false">
+          <span aria-hidden="true">🎨</span>Veshja
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="decoration" data-view="top" aria-selected="false">
+          <span aria-hidden="true">✨</span>Dekorime
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="theme" data-view="front" aria-selected="false">
+          <span aria-hidden="true">🦸</span>Personazhi
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="message" data-view="front" aria-selected="false">
+          <span aria-hidden="true">✍️</span>Mbishkrimi
+        </button>
+      
+        <button type="button" role="tab" class="studio-tab " data-tab="summary" data-view="overview" aria-selected="false">
+          <span aria-hidden="true">🧾</span>Përmbledhje
+        </button>
+      
+    </nav>
+
+    <div class="studio-sheets">
+      
+      
+        <fieldset class="sheet active" data-sheet="size">
+          <legend>Madhësia</legend>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="radio" name="size" value="1" checked
+                       data-price="2500" data-name="6–8 persona" data-meta='{"scale":0.82,"servings":8}'>
+                <span>
+                  
+                  <b>6–8 persona</b>
+                  <em>~8 copë · + 2.500 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="size" value="2" 
+                       data-price="3500" data-name="10–12 persona" data-meta='{"scale":1,"servings":12}'>
+                <span>
+                  
+                  <b>10–12 persona</b>
+                  <em>~12 copë · + 3.500 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="size" value="3" 
+                       data-price="5000" data-name="15–20 persona" data-meta='{"scale":1.12,"servings":20}'>
+                <span>
+                  
+                  <b>15–20 persona</b>
+                  <em>~20 copë · + 5.000 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="size" value="4" 
+                       data-price="7000" data-name="25–30 persona" data-meta='{"scale":1.25,"servings":30}'>
+                <span>
+                  
+                  <b>25–30 persona</b>
+                  <em>~30 copë · + 7.000 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="size" value="52" 
+                       data-price="1200" data-name="Bento (1–2 persona, në kuti)" data-meta='{"key":"size-bento","bento":true,"scale":0.56,"servings":2}'>
+                <span>
+                  
+                  <b>Bento (1–2 persona, në kuti)</b>
+                  <em>~2 copë · + 1.200 L</em>
+                </span>
+              </label>
+            
+          </div>
+
+          
+          
+            <p id="bento-note" class="small muted hidden" style="margin:.9rem 0 0">🍱 Bento: tortë e vogël në kuti, për 1–2 persona, me 1 kat. Ideale me një mesazh të shkurtër e qesharak!</p>
+          
+          
+        </fieldset>
+      
+        <fieldset class="sheet " data-sheet="tiers">
+          <legend>Katet</legend>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="radio" name="tiers" value="5" checked
+                       data-price="0" data-name="1 kat" data-meta='{"tiers":1}'>
+                <span>
+                  
+                  <b>1 kat</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="tiers" value="6" 
+                       data-price="2000" data-name="2 kate" data-meta='{"tiers":2}'>
+                <span>
+                  
+                  <b>2 kate</b>
+                  <em>+ 2.000 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="tiers" value="7" 
+                       data-price="4000" data-name="3 kate" data-meta='{"tiers":3}'>
+                <span>
+                  
+                  <b>3 kate</b>
+                  <em>+ 4.000 L</em>
+                </span>
+              </label>
+            
+          </div>
+
+          
+          
+          
+        </fieldset>
+      
+        <fieldset class="sheet " data-sheet="shape">
+          <legend>Forma</legend>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="radio" name="shape" value="8" checked
+                       data-price="0" data-name="E rrumbullakët" data-meta='{"shape":"round"}'>
+                <span>
+                  
+                  <b>E rrumbullakët</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="shape" value="9" 
+                       data-price="300" data-name="Katrore" data-meta='{"shape":"square"}'>
+                <span>
+                  
+                  <b>Katrore</b>
+                  <em>+ 300 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="shape" value="10" 
+                       data-price="500" data-name="Drejtkëndore" data-meta='{"shape":"rect"}'>
+                <span>
+                  
+                  <b>Drejtkëndore</b>
+                  <em>+ 500 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="shape" value="53" 
+                       data-price="500" data-name="Zemër" data-meta='{"key":"shape-heart","shape":"heart"}'>
+                <span>
+                  
+                  <b>Zemër</b>
+                  <em>+ 500 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="shape" value="54" 
+                       data-price="800" data-name="Numër / shkronjë" data-meta='{"key":"shape-number","shape":"number"}'>
+                <span>
+                  
+                  <b>Numër / shkronjë</b>
+                  <em>+ 800 L</em>
+                </span>
+              </label>
+            
+          </div>
+
+          
+            <div id="shape-text-step" class="hidden" style="margin-top:1.1rem;max-width:320px">
+              <label for="shapeText">Cili numër ose shkronjë? <span class="muted small">(1–2 shenja)</span></label>
+              <input type="text" id="shapeText" name="shapeText" maxlength="2" placeholder="p.sh. 18 ose A" autocomplete="off" style="font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em">
+              <p class="small muted" style="margin:.4rem 0 0">Torta me numër bëhet me 1 kat, me krem dhe dekorime sipër.</p>
+            </div>
+          
+          
+          
+        </fieldset>
+      
+        <fieldset class="sheet " data-sheet="sponge">
+          <legend>Biskota</legend>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="radio" name="sponge" value="11" checked
+                       data-price="0" data-name="Vanilje" data-meta='{"color":"#f3dcae"}'>
+                <span>
+                  <i class="dot" style="background:#f3dcae"></i>
+                  <b>Vanilje</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="sponge" value="12" 
+                       data-price="300" data-name="Çokollatë" data-meta='{"color":"#5b3a29"}'>
+                <span>
+                  <i class="dot" style="background:#5b3a29"></i>
+                  <b>Çokollatë</b>
+                  <em>+ 300 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="sponge" value="13" 
+                       data-price="500" data-name="Red velvet" data-meta='{"color":"#a3242f"}'>
+                <span>
+                  <i class="dot" style="background:#a3242f"></i>
+                  <b>Red velvet</b>
+                  <em>+ 500 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="sponge" value="14" 
+                       data-price="400" data-name="Karrotë &amp; arra" data-meta='{"color":"#c98a4b"}'>
+                <span>
+                  <i class="dot" style="background:#c98a4b"></i>
+                  <b>Karrotë &amp; arra</b>
+                  <em>+ 400 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="sponge" value="15" 
+                       data-price="200" data-name="Limon" data-meta='{"color":"#f4e38a"}'>
+                <span>
+                  <i class="dot" style="background:#f4e38a"></i>
+                  <b>Limon</b>
+                  <em>+ 200 L</em>
+                </span>
+              </label>
+            
+          </div>
+
+          
+          
+          
+        </fieldset>
+      
+        <fieldset class="sheet " data-sheet="filling">
+          <legend>Mbushja</legend>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="radio" name="filling" value="16" checked
+                       data-price="0" data-name="Krem vanilje" data-meta='{"color":"#fff3d6"}'>
+                <span>
+                  <i class="dot" style="background:#fff3d6"></i>
+                  <b>Krem vanilje</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="filling" value="17" 
+                       data-price="200" data-name="Krem çokollate" data-meta='{"color":"#6d4330"}'>
+                <span>
+                  <i class="dot" style="background:#6d4330"></i>
+                  <b>Krem çokollate</b>
+                  <em>+ 200 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="filling" value="18" 
+                       data-price="400" data-name="Nutella" data-meta='{"color":"#7a4a2e"}'>
+                <span>
+                  <i class="dot" style="background:#7a4a2e"></i>
+                  <b>Nutella</b>
+                  <em>+ 400 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="filling" value="19" 
+                       data-price="300" data-name="Luleshtrydhe" data-meta='{"color":"#e65a72"}'>
+                <span>
+                  <i class="dot" style="background:#e65a72"></i>
+                  <b>Luleshtrydhe</b>
+                  <em>+ 300 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="filling" value="20" 
+                       data-price="400" data-name="Fruta pylli" data-meta='{"color":"#7d2a5a"}'>
+                <span>
+                  <i class="dot" style="background:#7d2a5a"></i>
+                  <b>Fruta pylli</b>
+                  <em>+ 400 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="filling" value="21" 
+                       data-price="600" data-name="Pistakio" data-meta='{"color":"#a9c46c"}'>
+                <span>
+                  <i class="dot" style="background:#a9c46c"></i>
+                  <b>Pistakio</b>
+                  <em>+ 600 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="filling" value="22" 
+                       data-price="300" data-name="Karamel" data-meta='{"color":"#d49a4a"}'>
+                <span>
+                  <i class="dot" style="background:#d49a4a"></i>
+                  <b>Karamel</b>
+                  <em>+ 300 L</em>
+                </span>
+              </label>
+            
+          </div>
+
+          
+          
+          
+        </fieldset>
+      
+        <fieldset class="sheet " data-sheet="frosting">
+          <legend>Veshja</legend>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="radio" name="frosting" value="23" checked
+                       data-price="0" data-name="Krem gjalpi" data-meta='{"colorable":true}'>
+                <span>
+                  
+                  <b>Krem gjalpi</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="frosting" value="24" 
+                       data-price="0" data-name="Shantili" data-meta='{"colorable":true}'>
+                <span>
+                  
+                  <b>Shantili</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="frosting" value="25" 
+                       data-price="500" data-name="Ganache çokollate" data-meta='{"color":"#4a2c1d","colorable":false}'>
+                <span>
+                  
+                  <b>Ganache çokollate</b>
+                  <em>+ 500 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="frosting" value="26" 
+                       data-price="1000" data-name="Fondant (sipërfaqe e lëmuar)" data-meta='{"colorable":true}'>
+                <span>
+                  
+                  <b>Fondant (sipërfaqe e lëmuar)</b>
+                  <em>+ 1.000 L</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="frosting" value="55" 
+                       data-price="0" data-name="Naked (shtresat duken)" data-meta='{"key":"frost-naked","color":"#f8eedd","finish":"naked","colorable":false}'>
+                <span>
+                  
+                  <b>Naked (shtresat duken)</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="frosting" value="56" 
+                       data-price="0" data-name="Semi-naked" data-meta='{"key":"frost-seminaked","color":"#f8eedd","finish":"seminaked","colorable":false}'>
+                <span>
+                  
+                  <b>Semi-naked</b>
+                  <em>Përfshirë</em>
+                </span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="frosting" value="57" 
+                       data-price="900" data-name="Mirror glaze (me shkëlqim)" data-meta='{"key":"frost-mirror","finish":"mirror","colorable":true}'>
+                <span>
+                  
+                  <b>Mirror glaze (me shkëlqim)</b>
+                  <em>+ 900 L</em>
+                </span>
+              </label>
+            
+          </div>
+
+          
+          
+          
+            <div id="color-step" style="margin-top:1.2rem">
+              <label>Ngjyra e veshjes</label>
+              <div class="swatches">
+                
+                  <button type="button" class="swatch active" data-group="frost" data-color="#ffffff" style="background:#ffffff" aria-label="Ngjyra #ffffff"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#fde3ec" style="background:#fde3ec" aria-label="Ngjyra #fde3ec"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#f7a8c0" style="background:#f7a8c0" aria-label="Ngjyra #f7a8c0"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#bfe0f5" style="background:#bfe0f5" aria-label="Ngjyra #bfe0f5"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#d9c8f0" style="background:#d9c8f0" aria-label="Ngjyra #d9c8f0"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#c9ecd9" style="background:#c9ecd9" aria-label="Ngjyra #c9ecd9"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#fff1a8" style="background:#fff1a8" aria-label="Ngjyra #fff1a8"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#ffd6a5" style="background:#ffd6a5" aria-label="Ngjyra #ffd6a5"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#e53950" style="background:#e53950" aria-label="Ngjyra #e53950"></button>
+                
+                  <button type="button" class="swatch " data-group="frost" data-color="#2d2d2d" style="background:#2d2d2d" aria-label="Ngjyra #2d2d2d"></button>
+                
+                <span class="swatch-custom">ose: <input type="color" data-group="frost" value="#f7c6d0" aria-label="Ngjyrë tjetër"></span>
+              </div>
+              <p class="small muted hidden" id="color-locked">Kjo veshje ka ngjyrën e vet natyrale (p.sh. ganache çokollate ose naked, ku duken shtresat e biskotës).</p>
+            </div>
+          
+        </fieldset>
+      
+
+      
+        <fieldset class="sheet" data-sheet="decoration">
+          <legend>Dekorimet <span class="muted small">(zgjidh sa të duash)</span></legend>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="27" data-price="400" data-name="Luleshtrydhe të freskëta" data-icon="strawberry">
+                <span><b>Luleshtrydhe të freskëta</b><em>+ 400 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="28" data-price="150" data-name="Spërkatje me ngjyra" data-icon="sprinkles">
+                <span><b>Spërkatje me ngjyra</b><em>+ 150 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="29" data-price="300" data-name="Rrjedhje çokollate" data-icon="drip">
+                <span><b>Rrjedhje çokollate</b><em>+ 300 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="30" data-price="600" data-name="Makarona" data-icon="macaron">
+                <span><b>Makarona</b><em>+ 600 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="31" data-price="400" data-name="Lule nga kremi" data-icon="flowers">
+                <span><b>Lule nga kremi</b><em>+ 400 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="32" data-price="800" data-name="Fletë ari" data-icon="gold">
+                <span><b>Fletë ari</b><em>+ 800 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="33" data-price="100" data-name="Qirinj" data-icon="candles">
+                <span><b>Qirinj</b><em>+ 100 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="34" data-price="500" data-name="Topper &#34;Gëzuar&#34;" data-icon="topper">
+                <span><b>Topper &#34;Gëzuar&#34;</b><em>+ 500 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="58" data-price="700" data-name="Vintage Lambeth (dekor me krem)" data-icon="lambeth">
+                <span><b>Vintage Lambeth (dekor me krem)</b><em>+ 700 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="59" data-price="500" data-name="Fruta pylli (mjedra &amp; boronica)" data-icon="berries">
+                <span><b>Fruta pylli (mjedra &amp; boronica)</b><em>+ 500 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="60" data-price="400" data-name="Qershi" data-icon="cherries">
+                <span><b>Qershi</b><em>+ 400 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="61" data-price="300" data-name="Feta kivi" data-icon="kiwi">
+                <span><b>Feta kivi</b><em>+ 300 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="62" data-price="600" data-name="Bonbone çokollate" data-icon="truffles">
+                <span><b>Bonbone çokollate</b><em>+ 600 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="63" data-price="400" data-name="Beze (meringa)" data-icon="meringue">
+                <span><b>Beze (meringa)</b><em>+ 400 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="checkbox" name="decoration" value="64" data-price="400" data-name="Biskota çokollate me krem" data-icon="cookies">
+                <span><b>Biskota çokollate me krem</b><em>+ 400 L</em></span>
+              </label>
+            
+          </div>
+        </fieldset>
+      
+
+      
+        <fieldset class="sheet" data-sheet="theme">
+          <legend>Personazhi i preferuar</legend>
+
+          
+
+          
+          <!-- Kids design it themselves: their favourite hero / cartoon on the cake -->
+          <div class="kid-box">
+            <p class="kid-title">🌟 Vishe tortën me heroin tënd!</p>
+            <ol class="kid-steps">
+              <li>Shkruaj emrin e personazhit</li>
+              <li>Kërko një foto dhe ruaje</li>
+              <li>Ngarkoje, dhe torta mbulohet me personazhin tënd!</li>
+            </ol>
+            <div class="kid-search">
+              <input type="text" id="photoName" name="photoName" maxlength="40" placeholder="p.sh. Spiderman, Elsa, Pikachu" autocomplete="off">
+              <button type="button" class="btn btn-ghost btn-sm" id="googleSearch">🔎 Kërko në Google</button>
+            </div>
+            <label class="upload-drop" id="uploadDrop">
+              <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden>
+              <span class="upload-icon" aria-hidden="true">📷</span>
+              <b>Ngarko foton e personazhit</b>
+              <small>Kliko këtu ose tërhiqe foton · JPG ose PNG</small>
+            </label>
+            <div id="photoPreview" class="photo-preview hidden">
+              <img alt="Fotoja e personazhit">
+              <div>
+                <b id="photoStatus">Duke ngarkuar…</b>
+                <button type="button" class="link-btn" id="photoRemove">Hiqe foton</button>
+              </div>
+            </div>
+            <div id="photoStyles" class="hidden" style="margin-top:1rem">
+              <label>Si ta vendosim?</label>
+              <div class="choices">
+                
+                  <label class="choice">
+                    <input type="radio" name="photo" value="65" checked
+                           data-price="1500" data-name="Personazhi mbi gjithë tortën (print i ngrënshëm)" data-meta='{"key":"photo-wrap","style":"wrap"}'>
+                    <span><i class="choice-emoji" aria-hidden="true">🎂</i><b>Personazhi mbi gjithë tortën (print i ngrënshëm)</b><em>+ 1.500 L</em></span>
+                  </label>
+                
+                  <label class="choice">
+                    <input type="radio" name="photo" value="66" 
+                           data-price="700" data-name="Personazhi vetëm sipër tortës" data-meta='{"key":"photo-top","style":"edible"}'>
+                    <span><i class="choice-emoji" aria-hidden="true">🖼️</i><b>Personazhi vetëm sipër tortës</b><em>+ 700 L</em></span>
+                  </label>
+                
+              </div>
+            </div>
+            <p class="small muted" style="margin:.9rem 0 0">Për prindërit: fotoja printohet në letër të ngrënshme dhe mbulon tortën. Zgjidhni një foto të qartë që e keni të drejtë ta përdorni (p.sh. foto e lodrës ose e vizatimit të fëmijës). Ju telefonojmë për ta konfirmuar para se ta bëjmë.</p>
+          </div>
+          
+
+          
+          <p class="kid-title" style="margin-top:1.4rem">🎨 Ose zgjidh një temë të gatshme</p>
+          <div class="choices">
+            
+              <label class="choice">
+                <input type="radio" name="theme" value="35" checked
+                       data-price="0" data-name="Pa temë" data-meta='{"icon":"none"}'>
+                <span><i class="choice-emoji" aria-hidden="true">🎂</i><b>Pa temë</b><em>Përfshirë</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="theme" value="36" 
+                       data-price="1200" data-name="Superhero" data-meta='{"icon":"hero","kids":true,"color":"#d62839"}'>
+                <span><i class="choice-emoji" aria-hidden="true">🦸</i><b>Superhero</b><em>+ 1.200 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="theme" value="37" 
+                       data-price="1000" data-name="Princeshë" data-meta='{"icon":"princess","kids":true,"color":"#f48fb1"}'>
+                <span><i class="choice-emoji" aria-hidden="true">👑</i><b>Princeshë</b><em>+ 1.000 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="theme" value="38" 
+                       data-price="1200" data-name="Njëbrirësh" data-meta='{"icon":"unicorn","kids":true,"color":"#c9a7eb"}'>
+                <span><i class="choice-emoji" aria-hidden="true">🦄</i><b>Njëbrirësh</b><em>+ 1.200 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="theme" value="39" 
+                       data-price="1000" data-name="Dinozaur" data-meta='{"icon":"dino","kids":true,"color":"#5cb85c"}'>
+                <span><i class="choice-emoji" aria-hidden="true">🦖</i><b>Dinozaur</b><em>+ 1.000 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="theme" value="40" 
+                       data-price="900" data-name="Futboll" data-meta='{"icon":"football","kids":true,"color":"#2e7d32"}'>
+                <span><i class="choice-emoji" aria-hidden="true">⚽</i><b>Futboll</b><em>+ 900 L</em></span>
+              </label>
+            
+              <label class="choice">
+                <input type="radio" name="theme" value="41" 
+                       data-price="1000" data-name="Hapësirë &amp; raketë" data-meta='{"icon":"space","kids":true,"color":"#3f51b5"}'>
+                <span><i class="choice-emoji" aria-hidden="true">🚀</i><b>Hapësirë &amp; raketë</b><em>+ 1.000 L</em></span>
+              </label>
+            
+          </div>
+          <div id="theme-details" class="hidden" style="margin-top:1.2rem;display:grid;gap:1rem">
+            <div>
+              <label>Ngjyrat e temës <span class="muted small">(p.sh. ngjyrat e heroit të preferuar)</span></label>
+              <div class="swatches">
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#d62839" style="background:#d62839" aria-label="Ngjyra #d62839"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#1e5bb8" style="background:#1e5bb8" aria-label="Ngjyra #1e5bb8"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#2d2d2d" style="background:#2d2d2d" aria-label="Ngjyra #2d2d2d"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#f2c230" style="background:#f2c230" aria-label="Ngjyra #f2c230"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#2e7d32" style="background:#2e7d32" aria-label="Ngjyra #2e7d32"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#7b3fa0" style="background:#7b3fa0" aria-label="Ngjyra #7b3fa0"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#f48fb1" style="background:#f48fb1" aria-label="Ngjyra #f48fb1"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#ff8c42" style="background:#ff8c42" aria-label="Ngjyra #ff8c42"></button>
+                
+                  <button type="button" class="swatch" data-group="theme" data-color="#00a6a6" style="background:#00a6a6" aria-label="Ngjyra #00a6a6"></button>
+                
+                <span class="swatch-custom">ose: <input type="color" data-group="theme" value="#1e5bb8" aria-label="Ngjyrë tjetër për temën"></span>
+              </div>
+            </div>
+            <div class="row" style="gap:1rem;align-items:end">
+              <div>
+                <label for="themeNote">Heroi / personazhi i preferuar</label>
+                <input type="text" id="themeNote" name="themeNote" maxlength="60" placeholder="p.sh. heroi që do Ari, me ngjyra kuq e blu">
+              </div>
+              <div>
+                <label for="age">Mosha</label>
+                <input type="number" id="age" name="age" min="1" max="99" placeholder="p.sh. 5">
+              </div>
+            </div>
+            <p class="small muted" style="margin:0">Na shkruani se cilin hero ose personazh do fëmija. Pas porosisë ju telefonojmë për detajet dhe mund të na dërgoni foto në WhatsApp.</p>
+          </div>
+          
+        </fieldset>
+      
+
+      <fieldset class="sheet" data-sheet="message">
+        <legend>Mbishkrimi në tortë</legend>
+        <input type="text" name="message" maxlength="40" placeholder="p.sh. Gëzuar ditëlindjen Ana!">
+        <p class="small muted" style="margin:.4rem 0 0">Deri në 40 shkronja</p>
+
+        <div id="lettering" class="hidden">
+          
+            <label style="margin-top:1.2rem">Stili i shkrimit (fonti)</label>
+            <div class="choices">
+              
+                <label class="choice">
+                  <input type="radio" name="font" value="42" checked
+                         data-price="0" data-name="Klasike" data-meta='{"font":"fraunces"}'>
+                  <span><i class="font-sample" aria-hidden="true" style="font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600">Gëzuar</i><b>Klasike</b><em>Përfshirë</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="font" value="43" 
+                         data-price="0" data-name="Dore (elegante)" data-meta='{"font":"greatvibes"}'>
+                  <span><i class="font-sample" aria-hidden="true" style="font-family:&#39;Great Vibes&#39;,cursive;font-size:1.5em">Gëzuar</i><b>Dore (elegante)</b><em>Përfshirë</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="font" value="44" 
+                         data-price="0" data-name="Gazmore" data-meta='{"font":"pacifico"}'>
+                  <span><i class="font-sample" aria-hidden="true" style="font-family:Pacifico,cursive">Gëzuar</i><b>Gazmore</b><em>Përfshirë</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="font" value="45" 
+                         data-price="0" data-name="Komike (heroi)" data-meta='{"font":"bangers"}'>
+                  <span><i class="font-sample" aria-hidden="true" style="font-family:Bangers,Impact,sans-serif;letter-spacing:.04em;font-size:1.2em">Gëzuar</i><b>Komike (heroi)</b><em>Përfshirë</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="font" value="46" 
+                         data-price="0" data-name="Për fëmijë" data-meta='{"font":"baloo"}'>
+                  <span><i class="font-sample" aria-hidden="true" style="font-family:&#39;Baloo 2&#39;,sans-serif;font-weight:800">Gëzuar</i><b>Për fëmijë</b><em>Përfshirë</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="font" value="47" 
+                         data-price="0" data-name="Mbretërore" data-meta='{"font":"cinzel"}'>
+                  <span><i class="font-sample" aria-hidden="true" style="font-family:Cinzel,Georgia,serif;font-weight:700">Gëzuar</i><b>Mbretërore</b><em>Përfshirë</em></span>
+                </label>
+              
+            </div>
+          
+
+          
+            <label style="margin-top:1.2rem">Si shkruhet / gdhendet</label>
+            <div class="choices">
+              
+                <label class="choice">
+                  <input type="radio" name="writing" value="48" checked
+                         data-price="0" data-name="Me krem mbi tortë" data-meta='{"style":"piped"}'>
+                  <span><b>Me krem mbi tortë</b><em>Përfshirë</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="writing" value="49" 
+                         data-price="300" data-name="Pllakë çokollate e shkruar" data-meta='{"style":"plaque"}'>
+                  <span><b>Pllakë çokollate e shkruar</b><em>+ 300 L</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="writing" value="50" 
+                         data-price="800" data-name="Topper i gdhendur (dru)" data-meta='{"style":"engraved","material":"wood"}'>
+                  <span><b>Topper i gdhendur (dru)</b><em>+ 800 L</em></span>
+                </label>
+              
+                <label class="choice">
+                  <input type="radio" name="writing" value="51" 
+                         data-price="900" data-name="Topper i gdhendur (ari)" data-meta='{"style":"engraved","material":"gold"}'>
+                  <span><b>Topper i gdhendur (ari)</b><em>+ 900 L</em></span>
+                </label>
+              
+            </div>
+          
+
+          <div id="text-color-step" style="margin-top:1.2rem">
+            <label>Ngjyra e shkrimit</label>
+            <div class="swatches">
+              <button type="button" class="swatch swatch-auto active" data-group="text" data-color="" aria-label="Automatike">A</button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#ffffff" style="background:#ffffff" aria-label="Ngjyra #ffffff"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#7b2d43" style="background:#7b2d43" aria-label="Ngjyra #7b2d43"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#4a2c1d" style="background:#4a2c1d" aria-label="Ngjyra #4a2c1d"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#d62839" style="background:#d62839" aria-label="Ngjyra #d62839"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#1e5bb8" style="background:#1e5bb8" aria-label="Ngjyra #1e5bb8"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#2e7d32" style="background:#2e7d32" aria-label="Ngjyra #2e7d32"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#d4a62a" style="background:#d4a62a" aria-label="Ngjyra #d4a62a"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#e75a9b" style="background:#e75a9b" aria-label="Ngjyra #e75a9b"></button>
+              
+                <button type="button" class="swatch" data-group="text" data-color="#2d2d2d" style="background:#2d2d2d" aria-label="Ngjyra #2d2d2d"></button>
+              
+              <span class="swatch-custom">ose: <input type="color" data-group="text" value="#7b2d43" aria-label="Ngjyrë tjetër për shkrimin"></span>
+            </div>
+          </div>
         </div>
       </fieldset>
-      <fieldset class="plan-group" data-group="shape" data-label="Forma">
-        <legend>Forma</legend>
-        <div class="plan-chips">
-          <label class="plan-chip"><input type="radio" name="shape" value="E rrumbullakët" data-price="0" checked><span>E rrumbullakët</span></label>
-          <label class="plan-chip"><input type="radio" name="shape" value="Katrore" data-price="300"><span>Katrore <b>+300 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="shape" value="Drejtkëndore" data-price="500"><span>Drejtkëndore <b>+500 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="shape" value="Zemër" data-price="500"><span>Zemër <b>+500 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="shape" value="Numër / shkronjë" data-price="800"><span>Numër / shkronjë <b>+800 L</b></span></label>
-        </div>
+
+      <fieldset class="sheet" data-sheet="summary">
+        <legend>Torta jote</legend>
+        <ul class="summary-list" id="summary"></ul>
+        <p class="note">Shtyp "Porosit në WhatsApp" dhe dizajni yt na vjen i shkruar gati. Ne të konfirmojmë çmimin dhe datën. Mund të na dërgoni edhe foto referimi në WhatsApp.</p>
       </fieldset>
-      <fieldset class="plan-group" data-group="sponge" data-label="Biskota (pandispanja)">
-        <legend>Biskota (pandispanja)</legend>
-        <div class="plan-chips">
-          <label class="plan-chip"><input type="radio" name="sponge" value="Vanilje" data-price="0" checked><span>Vanilje</span></label>
-          <label class="plan-chip"><input type="radio" name="sponge" value="Çokollatë" data-price="300"><span>Çokollatë <b>+300 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="sponge" value="Red velvet" data-price="500"><span>Red velvet <b>+500 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="sponge" value="Karrotë &amp; arra" data-price="400"><span>Karrotë &amp; arra <b>+400 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="sponge" value="Limon" data-price="200"><span>Limon <b>+200 L</b></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="plan-group" data-group="filling" data-label="Mbushja">
-        <legend>Mbushja</legend>
-        <div class="plan-chips">
-          <label class="plan-chip"><input type="radio" name="filling" value="Krem vanilje" data-price="0" checked><span>Krem vanilje</span></label>
-          <label class="plan-chip"><input type="radio" name="filling" value="Krem çokollate" data-price="200"><span>Krem çokollate <b>+200 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="filling" value="Nutella" data-price="400"><span>Nutella <b>+400 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="filling" value="Luleshtrydhe" data-price="300"><span>Luleshtrydhe <b>+300 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="filling" value="Fruta pylli" data-price="400"><span>Fruta pylli <b>+400 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="filling" value="Pistakio" data-price="600"><span>Pistakio <b>+600 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="filling" value="Karamel" data-price="300"><span>Karamel <b>+300 L</b></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="plan-group" data-group="frosting" data-label="Veshja">
-        <legend>Veshja</legend>
-        <div class="plan-chips">
-          <label class="plan-chip"><input type="radio" name="frosting" value="Krem gjalpi" data-price="0" checked><span>Krem gjalpi</span></label>
-          <label class="plan-chip"><input type="radio" name="frosting" value="Shantili" data-price="0"><span>Shantili</span></label>
-          <label class="plan-chip"><input type="radio" name="frosting" value="Ganache çokollate" data-price="500"><span>Ganache çokollate <b>+500 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="frosting" value="Fondant (sipërfaqe e lëmuar)" data-price="1000"><span>Fondant (sipërfaqe e lëmuar) <b>+1.000 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="frosting" value="Naked (shtresat duken)" data-price="0"><span>Naked (shtresat duken)</span></label>
-          <label class="plan-chip"><input type="radio" name="frosting" value="Semi-naked" data-price="0"><span>Semi-naked</span></label>
-          <label class="plan-chip"><input type="radio" name="frosting" value="Mirror glaze (me shkëlqim)" data-price="900"><span>Mirror glaze (me shkëlqim) <b>+900 L</b></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="plan-group" data-group="theme" data-label="Tema për fëmijë">
-        <legend>Tema për fëmijë</legend>
-        <div class="plan-chips">
-          <label class="plan-chip"><input type="radio" name="theme" value="Pa temë" data-price="0" checked><span>Pa temë</span></label>
-          <label class="plan-chip"><input type="radio" name="theme" value="Superhero" data-price="1200"><span>Superhero <b>+1.200 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="theme" value="Princeshë" data-price="1000"><span>Princeshë <b>+1.000 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="theme" value="Njëbrirësh" data-price="1200"><span>Njëbrirësh <b>+1.200 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="theme" value="Dinozaur" data-price="1000"><span>Dinozaur <b>+1.000 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="theme" value="Futboll" data-price="900"><span>Futboll <b>+900 L</b></span></label>
-          <label class="plan-chip"><input type="radio" name="theme" value="Hapësirë &amp; raketë" data-price="1000"><span>Hapësirë &amp; raketë <b>+1.000 L</b></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="plan-group" data-group="decoration" data-label="Dekorimet">
-        <legend>Dekorimet <small>(mund të zgjedhësh disa)</small></legend>
-        <div class="plan-chips">
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Luleshtrydhe të freskëta" data-price="400"><span>Luleshtrydhe të freskëta <b>+400 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Spërkatje me ngjyra" data-price="150"><span>Spërkatje me ngjyra <b>+150 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Rrjedhje çokollate" data-price="300"><span>Rrjedhje çokollate <b>+300 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Makarona" data-price="600"><span>Makarona <b>+600 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Lule nga kremi" data-price="400"><span>Lule nga kremi <b>+400 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Fletë ari" data-price="800"><span>Fletë ari <b>+800 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Qirinj" data-price="100"><span>Qirinj <b>+100 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Topper &quot;Gëzuar&quot;" data-price="500"><span>Topper &quot;Gëzuar&quot; <b>+500 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Vintage Lambeth (dekor me krem)" data-price="700"><span>Vintage Lambeth (dekor me krem) <b>+700 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Fruta pylli (mjedra &amp; boronica)" data-price="500"><span>Fruta pylli (mjedra &amp; boronica) <b>+500 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Qershi" data-price="400"><span>Qershi <b>+400 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Feta kivi" data-price="300"><span>Feta kivi <b>+300 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Bonbone çokollate" data-price="600"><span>Bonbone çokollate <b>+600 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Beze (meringa)" data-price="400"><span>Beze (meringa) <b>+400 L</b></span></label>
-          <label class="plan-chip"><input type="checkbox" name="decoration" value="Biskota çokollate me krem" data-price="400"><span>Biskota çokollate me krem <b>+400 L</b></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="plan-group">
-        <legend>Detajet</legend>
-        <div class="plan-fields">
-          <label>Mbishkrimi në tortë <input type="text" name="message" maxlength="40" placeholder="p.sh. Gëzuar ditëlindjen Ana!"></label>
-          <label>Data e festës <input type="date" name="date"></label>
-          <label class="wide">Ide të tjera <textarea name="notes" rows="2" maxlength="300" placeholder="Personazhi i preferuar, ngjyrat, mosha…"></textarea></label>
-        </div>
-      </fieldset>
-      <div class="plan-total">
-        <div><span class="muted small">Çmimi orientues</span><strong data-plan-total>–</strong></div>
-        <button type="submit" class="btn btn-arrow">Dërgoje në WhatsApp</button>
-      </div>
-      <p class="muted small center" style="margin:1rem 0 0">Ke një foto si shembull? Dërgoje në WhatsApp pas mesazhit.</p>
-    </form>
-  </div>
+    </div>
+
+    <div class="studio-footer">
+      <button type="button" class="step-btn" id="prevStep" aria-label="Hapi i mëparshëm">←</button>
+      <div class="footer-total"><small>Totali</small><b class="price" id="total-mirror">0 L</b></div>
+      <button type="button" class="step-btn" id="nextStep" aria-label="Hapi tjetër">→</button>
+      <button type="submit" class="btn">💬 Porosit në WhatsApp</button>
+    </div>
+  </form>
 </section>
+
+
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+
+<script src="js/cake-render.js"></script>
+<script src="js/cake-builder.js"></script>
+
+
 </main>
 <footer class="site-footer" id="kontakt">
   <div class="container footer-inner">
@@ -185,8 +934,7 @@
       <div>
         <h4>Ëmbëlsirat</h4>
         <a href="menu.html">Menuja</a>
-        <a href="torta.html">Torta me porosi</a>
-        <a href="torta.html#planifiko">Planifiko tortën</a>
+        <a href="torta.html#dizajno">Krijo tortën tënde (3D)</a>
       </div>
       <div>
         <h4>Shiko</h4>
